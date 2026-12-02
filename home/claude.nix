@@ -46,31 +46,31 @@ lib.mkMerge [
         disableClaudeAiConnectors = true;
         disableArtifact = true;
         disableAutoMode = "disable";
+        # read-only Bash is approved by the hook; prefix rules can't tell `git branch` from `git branch -D`
+        hooks.PreToolUse = [
+          {
+            matcher = "Bash";
+            hooks = [
+              {
+                type = "command";
+                command = toString (
+                  pkgs.writers.writePython3 "claude-bash-readonly" {
+                    flakeIgnore = [ "E501" "W503" "W504" "E731" ];
+                  } (builtins.readFile ../config/claude/hooks/bash_readonly.py)
+                );
+              }
+            ];
+          }
+        ];
         permissions.defaultMode = "acceptEdits";
         permissions.allow = [
-          "Bash(ls:*)"
-          "Bash(cat:*)"
-          "Bash(head:*)"
-          "Bash(tail:*)"
-          "Bash(grep:*)"
-          "Bash(rg:*)"
-          "Bash(wc:*)"
-          "Bash(which:*)"
-          "Bash(tree:*)"
-          "Bash(git status:*)"
-          "Bash(git diff:*)"
-          "Bash(git log:*)"
-          "Bash(git show:*)"
-          "Bash(git branch:*)"
-          "Bash(git fetch:*)"
-          "Bash(git rev-parse:*)"
-          "Bash(git ls-remote:*)"
           "Bash(npm test:*)"
           "Bash(npm run lint:*)"
           "Bash(tsc:*)"
           "WebFetch"
           "WebSearch"
         ];
+        # backstop if the hook is missing; settings ask rules also override a hook allow
         permissions.ask = [
           "Bash(git push:*)"
           "Bash(git reset --hard:*)"
