@@ -9,6 +9,11 @@
       url = "github:NixOS/nixos-hardware";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    rex = {
+      url = "https://pkgs.superlogical.com/rex/nix/stable.tar.gz";
+      # rex must link the same glibc as system pam modules
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
@@ -16,6 +21,7 @@
       nixpkgs,
       home-manager,
       nixos-hardware,
+      rex,
       ...
     }:
     let
@@ -51,6 +57,7 @@
         modules = [
           ./hosts/xps/configuration.nix
           nixos-hardware.nixosModules.dell-xps-13-7390
+          rex.nixosModules.default
           home-manager.nixosModules.home-manager
           {
             home-manager.users.jackson.imports = [

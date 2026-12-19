@@ -22,6 +22,9 @@
     isNormalUser = true;
     extraGroups = [ "wheel" "networkmanager" "video" ];
     shell = pkgs.zsh;
+    openssh.authorizedKeys.keys = [
+      # paste Rex public key here
+    ];
   };
   programs.zsh.enable = true;
 
@@ -55,6 +58,36 @@
 
   hardware.bluetooth.enable = true;
   services.power-profiles-daemon.enable = true;
+
+  # remote access (rex); key-only
+  services.openssh = {
+    enable = true;
+    settings = {
+      PasswordAuthentication = false;
+      KbdInteractiveAuthentication = false;
+      PermitRootLogin = "no";
+    };
+  };
+  services.tailscale.enable = true;
+
+  # rex login server, reachable over tailscale serve
+  services.rex.loginServer = {
+    enable = true;
+    accounts.jackson.principals = [ "tailscale:jackson-wallace@github" ];
+    tailscaleServe.enable = true;
+  };
+
+  # stay up as a server with lid closed / idle
+  services.logind.settings.Login = {
+    HandleLidSwitch = "ignore";
+    HandleLidSwitchExternalPower = "ignore";
+    HandleLidSwitchDocked = "ignore";
+    IdleAction = "ignore";
+  };
+  systemd.targets.sleep.enable = false;
+  systemd.targets.suspend.enable = false;
+  systemd.targets.hibernate.enable = false;
+  systemd.targets.hybrid-sleep.enable = false;
 
   environment.systemPackages = with pkgs; [ git ];
 
