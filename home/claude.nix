@@ -2,7 +2,6 @@
   lib,
   pkgs,
   isWork,
-  autoMode,
   link,
   ...
 }:
@@ -15,18 +14,6 @@ lib.mkMerge [
   (lib.mkIf (!isWork) {
     nixpkgs.config.allowUnfreePredicate = pkg: lib.getName pkg == "claude-code";
   })
-
-  # autoMode is a per-host flag set in flake.nix; off everywhere unless a host opts in
-  {
-    programs.claude-code.settings =
-      if autoMode then
-        { permissions.defaultMode = "auto"; }
-      else
-        {
-          disableAutoMode = "disable";
-          permissions.defaultMode = "acceptEdits";
-        };
-  }
 
   {
     programs.claude-code = {
@@ -58,6 +45,7 @@ lib.mkMerge [
         disableRemoteControl = true;
         disableClaudeAiConnectors = true;
         disableArtifact = true;
+        disableAutoMode = "disable";
         # read-only Bash is approved by the hook; prefix rules can't tell `git branch` from `git branch -D`
         hooks.PreToolUse = [
           {
@@ -74,6 +62,7 @@ lib.mkMerge [
             ];
           }
         ];
+        permissions.defaultMode = "acceptEdits";
         permissions.allow = [
           "Bash(npm test:*)"
           "Bash(npm run lint:*)"

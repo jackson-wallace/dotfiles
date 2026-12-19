@@ -37,7 +37,7 @@
           modules = [
             ./home
           ];
-          extraSpecialArgs = { inherit username isWork; autoMode = false; };
+          extraSpecialArgs = { inherit username isWork; };
         };
     in
     {
@@ -67,7 +67,6 @@
             home-manager.extraSpecialArgs = {
               username = "jackson";
               isWork = false;
-              autoMode = false;
             };
             home-manager.backupFileExtension = "hm-bak";
           }
