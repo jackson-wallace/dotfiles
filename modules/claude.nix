@@ -20,7 +20,13 @@
         {
           programs.claude-code.settings =
             if config.claude.autoMode then
-              { permissions.defaultMode = "auto"; }
+              {
+                permissions.defaultMode = "auto";
+                # the readonly hook and ask rules would still prompt in auto mode; empty lists rather than omission
+                # because mutableSettings merges into the existing settings.json and would keep the old values
+                hooks.PreToolUse = lib.mkForce [ ];
+                permissions.ask = lib.mkForce [ ];
+              }
             else
               {
                 disableAutoMode = "disable";
