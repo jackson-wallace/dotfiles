@@ -1,4 +1,6 @@
 {
+  flake.modules.nixos.base.programs.zsh.enable = true;
+
   flake.modules.homeManager.base = {
     programs.zsh = {
       enable = true;

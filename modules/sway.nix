@@ -1,4 +1,19 @@
 {
+  flake.modules.nixos.desktop =
+    { pkgs, ... }:
+    {
+      programs.sway = {
+        enable = true;
+        wrapperFeatures.gtk = true;
+        extraPackages = [ ];
+      };
+
+      services.greetd = {
+        enable = true;
+        settings.default_session.command = "${pkgs.tuigreet}/bin/tuigreet --time --remember --cmd sway";
+      };
+    };
+
   flake.modules.homeManager.desktop =
     { pkgs, link, ... }:
     {
