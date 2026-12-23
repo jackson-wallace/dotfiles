@@ -3,7 +3,7 @@
     { pkgs, link, ... }:
     {
       home.packages = with pkgs; [
-        btop fastfetch fd fzf gh git grpcurl kubectl kubernetes-helm lazygit neovim
+        btop fastfetch fd fzf gh git grpcurl kubectl kubernetes-helm lazygit
         oras ripgrep skopeo tmux tree yq-go
         tree-sitter
       ];
