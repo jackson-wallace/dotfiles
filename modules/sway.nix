@@ -19,10 +19,17 @@
     {
       home.packages = with pkgs; [
         # desktop
-        fuzzel i3status-rust mako libnotify
-        swaylock swayidle
-        grim slurp wl-clipboard
-        brightnessctl bluetuith
+        fuzzel
+        i3status-rust
+        mako
+        libnotify
+        swaylock
+        swayidle
+        grim
+        slurp
+        wl-clipboard
+        brightnessctl
+        bluetuith
 
         # apps
         ghostty

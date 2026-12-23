@@ -22,7 +22,10 @@
           lua-language-server
           stylua
         ];
-        nix = [ nil nixfmt ];
+        nix = [
+          nil
+          nixfmt
+        ];
         python = [
           uv
           pyright

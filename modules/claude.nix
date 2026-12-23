@@ -43,12 +43,14 @@
               tui = "default"; # classic renderer so tmux copy-mode can scroll the session
               statusLine = {
                 type = "command";
-                command = toString (pkgs.writeShellScript "claude-statusline" ''
-                  input=$(cat)
-                  dir=$(echo "$input" | ${lib.getExe pkgs.jq} -r '.workspace.current_dir // .cwd')
-                  branch=$(${lib.getExe pkgs.git} -C "$dir" branch --show-current 2>/dev/null)
-                  echo "$input" | ${lib.getExe pkgs.jq} -r --arg b "$branch" '"\(if $b != "" then "\($b) | " else "" end)\(.model.display_name) | \(.context_window.used_percentage // 0 | floor)%"'
-                '');
+                command = toString (
+                  pkgs.writeShellScript "claude-statusline" ''
+                    input=$(cat)
+                    dir=$(echo "$input" | ${lib.getExe pkgs.jq} -r '.workspace.current_dir // .cwd')
+                    branch=$(${lib.getExe pkgs.git} -C "$dir" branch --show-current 2>/dev/null)
+                    echo "$input" | ${lib.getExe pkgs.jq} -r --arg b "$branch" '"\(if $b != "" then "\($b) | " else "" end)\(.model.display_name) | \(.context_window.used_percentage // 0 | floor)%"'
+                  ''
+                );
               };
               effortLevel = "medium";
               attribution.commit = "";
@@ -72,7 +74,12 @@
                       type = "command";
                       command = toString (
                         pkgs.writers.writePython3 "claude-bash-readonly" {
-                          flakeIgnore = [ "E501" "W503" "W504" "E731" ];
+                          flakeIgnore = [
+                            "E501"
+                            "W503"
+                            "W504"
+                            "E731"
+                          ];
                         } (builtins.readFile ../config/claude/hooks/bash_readonly.py)
                       );
                     }

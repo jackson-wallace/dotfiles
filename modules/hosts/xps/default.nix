@@ -25,7 +25,11 @@ in
 
           users.users.jackson = {
             isNormalUser = true;
-            extraGroups = [ "wheel" "networkmanager" "video" ];
+            extraGroups = [
+              "wheel"
+              "networkmanager"
+              "video"
+            ];
             shell = pkgs.zsh;
             openssh.authorizedKeys.keys = [
               # paste Rex public key here

@@ -3,7 +3,8 @@
     { config, ... }:
     let
       amo = slug: "https://addons.mozilla.org/firefox/downloads/latest/${slug}/latest.xpi";
-    in {
+    in
+    {
       programs.firefox = {
         enable = true;
         configPath = "${config.xdg.configHome}/mozilla/firefox";
@@ -59,11 +60,24 @@
           search = {
             force = true;
             default = "google";
-            order = [ "google" "ddg" ];
-            engines = builtins.listToAttrs (map (id: {
-              name = id;
-              value.metaData.hidden = true;
-            }) [ "bing" "amazondotcom-us" "ebay" "wikipedia" "perplexity" ]);
+            order = [
+              "google"
+              "ddg"
+            ];
+            engines = builtins.listToAttrs (
+              map
+                (id: {
+                  name = id;
+                  value.metaData.hidden = true;
+                })
+                [
+                  "bing"
+                  "amazondotcom-us"
+                  "ebay"
+                  "wikipedia"
+                  "perplexity"
+                ]
+            );
           };
 
           settings = {

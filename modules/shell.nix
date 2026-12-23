@@ -11,7 +11,10 @@
       oh-my-zsh = {
         enable = true;
         theme = "robbyrussell";
-        plugins = [ "git" "vi-mode" ];
+        plugins = [
+          "git"
+          "vi-mode"
+        ];
       };
       shellAliases = {
         ta = "tmux attach";

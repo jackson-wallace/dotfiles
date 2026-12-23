@@ -2,7 +2,10 @@
   flake.modules.nixos.base =
     { pkgs, ... }:
     {
-      nix.settings.experimental-features = [ "nix-command" "flakes" ];
+      nix.settings.experimental-features = [
+        "nix-command"
+        "flakes"
+      ];
       nix.gc = {
         automatic = true;
         dates = "weekly";
@@ -15,6 +18,9 @@
     { lib, pkgs, ... }:
     {
       nix.package = lib.mkDefault pkgs.nix;
-      nix.settings.experimental-features = [ "nix-command" "flakes" ];
+      nix.settings.experimental-features = [
+        "nix-command"
+        "flakes"
+      ];
     };
 }
