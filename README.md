@@ -2,11 +2,11 @@
 
 Nix flake: [home-manager](https://github.com/nix-community/home-manager) homes for macOS, plus a NixOS host (`xps`) running sway.
 
-| Machine | Flake target | OS |
-| --- | --- | --- |
+| Machine      | Flake target                  | OS                         |
+| ------------ | ----------------------------- | -------------------------- |
 | Work MacBook | `jwallace@Jwallace-Macbook16` | macOS (aarch64), work host |
-| Personal Mac | `jacks@mac` | macOS (aarch64) |
-| Dell XPS | `xps` | NixOS |
+| Personal Mac | `jacks@mac`                   | macOS (aarch64)            |
+| Dell XPS     | `xps`                         | NixOS                      |
 
 The repo must live at `~/repos/dotfiles`. The path is hardcoded in `modules/home-manager.nix`.
 
@@ -14,13 +14,13 @@ The repo must live at `~/repos/dotfiles`. The path is hardcoded in `modules/home
 
 The flake uses the [dendritic pattern](https://github.com/mightyiam/dendritic). Every file in `modules/` is a [flake-parts](https://flake.parts) module, auto-imported by [import-tree](https://github.com/vic/import-tree) (paths starting with `_` are skipped). Each file holds one feature, both its NixOS and home-manager sides, and writes into named modules:
 
-| Module | Used by |
-| --- | --- |
-| `homeManager.base` | every home |
-| `homeManager.darwin` | both Macs |
-| `homeManager.work` | work MacBook |
-| `homeManager.desktop`, `nixos.base`, `nixos.desktop` | xps |
-| `homeManager.claude-auto` | xps (enables Claude auto mode) |
+| Module                                               | Used by                        |
+| ---------------------------------------------------- | ------------------------------ |
+| `homeManager.base`                                   | every home                     |
+| `homeManager.darwin`                                 | both Macs                      |
+| `homeManager.work`                                   | work MacBook                   |
+| `homeManager.desktop`, `nixos.base`, `nixos.desktop` | xps                            |
+| `homeManager.claude-auto`                            | xps (enables Claude auto mode) |
 
 Hosts in `modules/hosts/` pick which of these to import. To add a feature, add a file. To change what a host gets, edit its host file.
 
