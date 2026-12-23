@@ -14,13 +14,10 @@ in
       {
         home-manager.users.jackson.imports = [
           ../../home
-          ../../home/sway.nix
         ]
         ++ (with homeManager; [ base desktop claude-auto ]);
         home-manager.extraSpecialArgs = {
           username = "jackson";
-          isWork = false;
-          claudeAutoMode = true;
         };
         home-manager.backupFileExtension = "hm-bak";
       }

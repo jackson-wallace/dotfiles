@@ -6,8 +6,6 @@
       modules = [ ../../home ] ++ (with config.flake.modules.homeManager; [ base darwin work ]);
       extraSpecialArgs = {
         username = "jwallace";
-        isWork = true;
-        claudeAutoMode = false;
       };
     };
 }

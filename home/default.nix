@@ -4,8 +4,6 @@ let
   # live symlink into the repo so edits apply without a switch
   link = path: config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/repos/dotfiles/${path}";
 in {
-  imports = [ ./claude.nix ./languages.nix ./work.nix ];
-
   _module.args.link = link;
 
   home.username = username;
