@@ -12,13 +12,11 @@ in
       inputs.rex.nixosModules.default
       inputs.home-manager.nixosModules.home-manager
       {
-        home-manager.users.jackson.imports = [
-          ../../home
-        ]
-        ++ (with homeManager; [ base desktop claude-auto ]);
-        home-manager.extraSpecialArgs = {
-          username = "jackson";
-        };
+        home-manager.users.jackson.imports = with homeManager; [
+          base
+          desktop
+          claude-auto
+        ];
         home-manager.backupFileExtension = "hm-bak";
       }
     ];
