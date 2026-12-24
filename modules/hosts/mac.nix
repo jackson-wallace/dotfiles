@@ -5,6 +5,7 @@
     modules = with config.flake.modules.homeManager; [
       base
       darwin
+      firefox
       { home.username = "jacks"; }
     ];
   };

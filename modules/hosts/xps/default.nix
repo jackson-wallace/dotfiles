@@ -39,6 +39,7 @@ in
           home-manager.users.jackson.imports = with homeManager; [
             base
             desktop
+            firefox
             claude-auto
           ];
           home-manager.backupFileExtension = "hm-bak";

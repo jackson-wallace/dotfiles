@@ -44,11 +44,11 @@ nix flake update --flake ~/repos/dotfiles
 home-manager switch --flake ~/repos/dotfiles -b hm-bak
 ```
 
-On both Macs, casks and work tools still come from Homebrew. You only need `NIX_CONFIG` on the first run. After that, `nix.settings` in `modules/nix.nix` keeps flakes enabled through `~/.config/nix/nix.conf`.
+On both Macs, casks and work tools still come from Homebrew. The exception is Firefox on `mac`: home-manager installs its cask if it's missing, and Firefox updates itself after that. You only need `NIX_CONFIG` on the first run. After that, `nix.settings` in `modules/nix.nix` keeps flakes enabled through `~/.config/nix/nix.conf`.
 
 ## Dell XPS (NixOS)
 
-Host-specific config lives in `modules/hosts/xps/`. Home-manager runs as a NixOS module (user `jackson`, importing `base`, `desktop` and `claude-auto`).
+Host-specific config lives in `modules/hosts/xps/`. Home-manager runs as a NixOS module (user `jackson`, importing `base`, `desktop`, `firefox` and `claude-auto`).
 
 1. Use the graphical installer: wipe the disk, enable LUKS encryption, and set user `jackson` and hostname `xps` (nixos-rebuild uses the hostname as the flake target).
 2. Boot, then clone:
